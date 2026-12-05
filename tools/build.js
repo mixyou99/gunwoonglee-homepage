@@ -192,7 +192,7 @@ const MEMBER_PUB_OVERRIDE_INCLUDE = {
   'Eunwon Cha': []
 };
 const MEMBER_PUB_OVERRIDE_EXCLUDE = {
-  'JeeHee Kim': [7, 13, 92, 138, 154, 175, 182, 212]
+  'JeeHee Kim': [7, 13, 92, 138, 154, 175, 182, 212, 226]
 };
 
 function authorTokens(authors) {
