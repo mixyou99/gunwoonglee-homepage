@@ -635,6 +635,12 @@ function build() {
   // Generate and replace Story
   const storyHtml = generateStoryHtml(story);
   html = replaceSection(html, '<!-- DATA:STORY:START -->', '<!-- DATA:STORY:END -->', storyHtml, '        ');
+  // With no visible photos, hide the Story section and its nav link; show them again once a photo is visible.
+  const hideStory = story.length === 0;
+  html = html.replace(/<section class="section section-alt" id="story"( hidden)?>/,
+    `<section class="section section-alt" id="story"${hideStory ? ' hidden' : ''}>`);
+  html = html.replace(/<li( hidden)?><a href="#story" class="nav-link">Story<\/a><\/li>/,
+    `<li${hideStory ? ' hidden' : ''}><a href="#story" class="nav-link">Story</a></li>`);
 
   // Generate and replace Contact
   const contactHtml = generateContactHtml(data.contact);
